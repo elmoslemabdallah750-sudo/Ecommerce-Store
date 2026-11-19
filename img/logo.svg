@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="200" viewBox="0 0 320 100">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2fa8ff"/>
+      <stop offset="1" stop-color="#1565e0"/>
+    </linearGradient>
+  </defs>
+  <!-- icon -->
+  <g transform="translate(50 50) rotate(-12)">
+    <rect x="-34" y="-34" width="68" height="68" rx="16" fill="url(#g)"/>
+    <g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M-22 -18 H-14 L-8 8 H14 L19 -9 H-11"/>
+    </g>
+    <path d="M-11 -9 H19 L14 8 H-8 Z" fill="#fff" opacity=".95"/>
+    <circle cx="-4" cy="17" r="4" fill="#fff"/>
+    <circle cx="11" cy="17" r="4" fill="#fff"/>
+    <path d="M-1 -2 L3 3 L10 -5" fill="none" stroke="#1565e0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- text -->
+  <text x="98" y="52" font-family="DejaVu Sans, Arial, sans-serif" font-weight="800" font-size="34" fill="#1b2540" letter-spacing="-0.5">Abdullah</text>
+  <text x="99" y="74" font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" font-size="15" fill="#1e7bf0">Online Store</text>
+</svg>

@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Figtree:ital,wght@0,300..900;1,300..900&display=swap');
+:root{
+  --main-color:#0090f0;
+  --bg-main:#F3F3F3;
+  --p-color:#7d7d7d;
+  --header-color:#253237;
+  --border-color:#d6d6d6d5;
+  
+}
+
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family:"Figtree";
+}
+body{
+  background-color: white;
+}
+img{
+  width: 100%;
+}
+input ,select,button{
+  border: none;
+  outline: none;
+}
+h1,h2,h3,h4,h5,h6{
+  color:var(--header-color);
+  font-family: "DM Sans", sans-serif;
+
+}
+
+span{
+  color:var(--main-color)
+}
+a{
+  text-decoration: none;
+  color: var(--header-color);
+}
+.container{
+  width: 80%;
+  margin: auto;
+  
+}
+.ptn{
+  background-color: var(--main-color);
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+  border-radius: 10px;
+  padding: 8px 12px;
+  width: auto;
+  
+}

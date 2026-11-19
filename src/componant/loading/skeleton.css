@@ -1,0 +1,180 @@
+/* تأثير الـ Skeleton والوميض مثل اليوتيوب بالضبط */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #e8e8e8 25%, #f5f5f5 50%, #e8e8e8 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
+
+/* ===============================
+   1. Skeleton الخاص بصفحة Home
+   =============================== */
+.home-skeleton {
+  width: 80%;
+  margin: 30px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+}
+
+.skeleton-section-header {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeleton-title {
+  width: 220px;
+  height: 32px;
+}
+
+.skeleton-subtitle {
+  width: 320px;
+  height: 18px;
+}
+
+.skeleton-cards-row {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.skeleton-card {
+  flex: 1;
+  min-width: 170px;
+  max-width: 220px;
+  height: 290px;
+  border-radius: 7px;
+  border: 1px solid #ececec;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  background-color: #fafafa;
+}
+
+.skeleton-card-img {
+  width: 100%;
+  height: 60%;
+  border-radius: 6px;
+}
+
+.skeleton-card-title {
+  width: 80%;
+  height: 16px;
+}
+
+.skeleton-card-stars {
+  width: 50%;
+  height: 14px;
+}
+
+.skeleton-card-price {
+  width: 40%;
+  height: 16px;
+}
+
+/* =====================================
+   2. Skeleton الخاص بصفحة تفاصيل المنتج
+   ===================================== */
+.product-details-skeleton {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  margin: 30px auto;
+  gap: 30px;
+}
+
+.skeleton-main-product {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  height: 60vh;
+  width: 100%;
+}
+
+.skeleton-main-img {
+  width: 40%;
+  height: 100%;
+  border-radius: 8px;
+}
+
+.skeleton-main-content {
+  width: 450px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.skeleton-detail-title {
+  width: 90%;
+  height: 36px;
+}
+
+.skeleton-detail-stars {
+  width: 140px;
+  height: 18px;
+}
+
+.skeleton-detail-price {
+  width: 160px;
+  height: 22px;
+}
+
+.skeleton-detail-line {
+  width: 65%;
+  height: 16px;
+}
+
+.skeleton-detail-desc {
+  width: 100%;
+  height: 45px;
+}
+
+.skeleton-detail-stock {
+  width: 75%;
+  height: 20px;
+}
+
+.skeleton-detail-btns {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.skeleton-detail-btn {
+  width: 150px;
+  height: 42px;
+  border-radius: 30px;
+}
+
+.skeleton-circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.skeleton-thumbnails {
+  display: flex;
+  gap: 20px;
+  height: 18vh;
+  width: 100%;
+}
+
+.skeleton-thumb {
+  width: 180px;
+  height: 100%;
+  border-radius: 6px;
+}

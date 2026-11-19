@@ -1,0 +1,160 @@
+:root {
+    --main-color: #0090f0;
+    --bg-main: #F3F3F3;
+    --p-color: #7d7d7d;
+    --header-color: #253237;
+    --border-color: #d6d6d6d5;
+
+}
+
+.produt-page {
+
+    width: 80%;
+    margin: auto;
+    margin-top: 30px;
+    margin-bottom: 100px;
+}
+
+.produt-page .TopProduct {
+    margin-bottom: 20px;
+    position: relative;
+    border-bottom: 1px solid #7d7d7d;
+}
+
+.produt-page .TopProduct h2 {
+    color: #0090f0;
+    font-weight: 700;
+    margin-bottom: 10px;
+    font-size: 30px;
+    text-transform: capitalize;
+}
+
+.produt-page .TopProduct p {
+    color: #7d7d7d;
+    font-style: italic;
+    margin-bottom: 10px;
+}
+
+.link {
+    height: 100%;
+    text-align: center;
+}
+
+.produt-page .TopProduct::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    height: 3px;
+    width: 25%;
+    border-radius: 5px;
+    background-color: #0090f0;
+
+}
+
+.producted {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 300px;
+    border-radius: 7px;
+    overflow: hidden;
+    transition: all .2s ease-in-out;
+    padding: 5px;
+    border: solid #7d7d7d 1px;
+
+}
+
+.producted:hover {
+    border: #0090f0 solid 1px;
+    box-shadow: 10px 10px 15px #7d7d7d5b;
+}
+
+.img-product {
+    height: 70%;
+    width: 250px;
+    position: relative;
+}
+
+.img-product img {
+    object-fit: contain;
+    height: 100%;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+}
+
+.producted h4 {
+    margin: auto;
+    width: 210px;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 16px;
+    padding: 0 5px;
+}
+
+.producted p {
+    color: #0090f0;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.producted span {
+    margin-left: 4px;
+    color: #7d7d7d;
+    text-decoration: line-through;
+    font-size: 13px;
+}
+
+.producted .evaluation {
+    color: rgb(214, 169, 22);
+}
+
+.icon-card {
+    position: absolute;
+    top: 50%;
+    transform: translatey(-50%);
+    right: -30px;
+    transition: right .6s ease-in-out;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.icon-card .icon {
+    width: 25px;
+    height: 25px;
+    padding: 3px;
+    border-radius: 50%;
+    background-color: #bebebe;
+    color: #000;
+
+}
+
+.icon-card .icon:hover {
+    background-color: #0090f0;
+    color: white;
+}
+
+.producted:hover .icon-card {
+    right: 10px;
+}
+
+
+
+.mySwiper {
+    width: 100%;
+    padding: 15px 0;
+}
+
+.swiperSlider {
+    display: flex;
+    justify-content: center;
+    border: none;
+    border-radius: 9px;
+}
