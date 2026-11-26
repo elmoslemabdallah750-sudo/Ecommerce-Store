@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import React, { useEffect, useState, useContext } from "react";
+import { useNavigate, useParams } from "react-router-dom";
 import { TiShoppingCart } from "react-icons/ti";
 import { CiHeart } from "react-icons/ci";
 import './descriptProduct.css'
@@ -8,12 +8,17 @@ import { IoIosStar } from "react-icons/io";
 import { IoIosStarHalf } from "react-icons/io";
 import Product from "../componant/slidBroduct/Product";
 import ProductDetailsLoading from "../componant/loading/ProductDetailsLoading";
+import { Contexted } from "../context/context";
+import toast from "react-hot-toast";
+
 const DiscriptionProdect = () => {
   const { id } = useParams();
+  const { addCart, handlAddCart } = useContext(Contexted);
   const [product,setProduct]=useState(null);
   const [loading,setLoading]=useState(true);
   const [category,setCategory]=useState(null);
   const [categoryloading,setCategoryloading]=useState(true);
+  const navigate=useNavigate()
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -48,7 +53,24 @@ const DiscriptionProdect = () => {
     return <ProductDetailsLoading />;
   }
   if(product===null){return(<p>product not found</p>)}
-
+  const cartActive = addCart.some((item) => item.id === product.id);
+     const handladdcart=()=>{
+        if (cartActive) return;
+        handlAddCart(product)
+        toast.success(
+            <div className="my-soast">
+        <img src={product.thumbnail} className="imgToast"/>
+        <div className="toast-content">
+          <p className="title"><strong>{product.title}</strong></p>
+          <span>add to cart</span>
+          <div >
+            <button className="ptn" onClick={()=>{navigate("/Cart")}}>View cart</button>
+          </div>
+        </div>
+      </div>
+      ,{duration:3500}
+        )
+     }
   return (
     <div className="containers">
         <div className="product-main">
@@ -69,7 +91,9 @@ const DiscriptionProdect = () => {
                 <p>Brand:<span>{product.brand}</span> </p>
                 <p className="direction">{product.description}</p>
                 <h4>{`Hurry UP! Only ${product.stock} Products ieft in stock`}</h4>
-                <button className="ptn">Add to Cart <TiShoppingCart/></button>
+                <button className="ptn" onClick={handladdcart} disabled={cartActive} style={cartActive ? { opacity: 0.7, cursor: "not-allowed" } : undefined}>
+                  {cartActive ? "Added to Cart" : "Add to Cart"} <TiShoppingCart/>
+                </button>
                 <button className="icon"><CiHeart/></button>
                 <button className="icon"><FaShare/></button>
             </div>

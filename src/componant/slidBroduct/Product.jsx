@@ -24,6 +24,7 @@ const Product = ({title, data = []}) => {
         autoplay={{
           delay: 2500,
           disableOnInteraction: false,
+          pauseOnMouseEnter: true,
         }}
         navigation={true}
         modules={[Autoplay, Pagination, Navigation]}
