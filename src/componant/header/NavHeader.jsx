@@ -18,6 +18,9 @@ const NavHeader = () => {
   const [categoryAPI, setCategoryAPI] = useState([]);
   const location=useLocation()
   const [openCategory, setOpenCategory] = useState(false);
+  useEffect(()=>{
+    setOpenCategory(false)
+  },[location])
   useEffect(() => {
     fetch('https://dummyjson.com/products/categories')
       .then((res) => res.json())

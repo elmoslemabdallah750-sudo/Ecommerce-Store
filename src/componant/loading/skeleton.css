@@ -178,3 +178,23 @@
   height: 100%;
   border-radius: 6px;
 }
+
+/* =====================================
+   3. Skeleton الخاص بصفحة الأقسام (Category)
+   ===================================== */
+.category-skeleton {
+  width: 80%;
+  margin: 30px auto 80px;
+}
+
+.skeleton-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.skeleton-cards-grid .skeleton-card {
+  max-width: none;
+  width: 100%;
+}

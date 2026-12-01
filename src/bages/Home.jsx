@@ -2,6 +2,7 @@ import Product from "../componant/slidBroduct/Product";
 import MySlider from "../componant/Swiper";
 import HomeLoading from "../componant/loading/HomeLoading";
 import { useState, useEffect } from "react";
+import FramerMotion from "../componant/FramerMotion";
 
 const productName = [
   "smartphones",
@@ -40,21 +41,22 @@ const Home = () => {
   }, []);
 
   return (
-    <div>
-      <MySlider />
-      {fetchLoading ? (
-        <HomeLoading />
-      ) : (
-        productName.map((product) => (
-          <Product
-            key={product}
-            title={product.replace("-","  ")}
-            data={products[product] }
-          />
-        ))
-      )}
-      
-    </div>
+    <FramerMotion>
+      <div>
+        <MySlider />
+        {fetchLoading ? (
+          <HomeLoading />
+        ) : (
+          productName.map((product) => (
+            <Product
+              key={product}
+              title={product.replace("-", "  ")}
+              data={products[product]}
+            />
+          ))
+        )}
+      </div>
+    </FramerMotion>
   );
 };
 
