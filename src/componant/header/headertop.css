@@ -44,6 +44,90 @@ form button{
     width: 60px;
     height: 45px;
     border-radius:0 30px 30px 0;
+    cursor: pointer;
+}
+.search-wrapper {
+    position: relative;
+}
+.search-suggestions {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 12px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    z-index: 1200;
+    overflow: hidden;
+    max-height: 380px;
+    overflow-y: auto;
+}
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #f1f1f1;
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+.suggestion-item:hover {
+    background-color: #f3f9ff;
+}
+.suggestion-item img {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    background: #f7f8fa;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+.suggestion-info {
+    flex: 1;
+    min-width: 0;
+}
+.suggestion-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--header-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.suggestion-price {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--main-color);
+}
+.suggestion-status {
+    padding: 18px 14px;
+    text-align: center;
+    color: var(--p-color);
+    font-size: 14px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+}
+.suggestion-empty-icon {
+    font-size: 28px;
+    color: var(--main-color);
+}
+.suggestion-view-all {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    text-align: center;
+    background: #f7f9fb;
+    color: var(--main-color);
+    font-size: 13px;
+    font-weight: 600;
+    border-top: 1px solid #ececec;
+    cursor: pointer;
+}
+.suggestion-view-all:hover {
+    background: #eaf4fe;
 }
 .icons{
    display: flex;

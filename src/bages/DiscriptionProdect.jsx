@@ -14,7 +14,7 @@ import FramerMotion from "../componant/FramerMotion";
 
 const DiscriptionProdect = () => {
   const { id } = useParams();
-  const { addCart, handlAddCart } = useContext(Contexted);
+  const { addCart, handlAddCart, favorites, toggleFavorite } = useContext(Contexted);
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
   const [category, setCategory] = useState(null);
@@ -57,6 +57,15 @@ const DiscriptionProdect = () => {
     return <p>product not found</p>;
   }
   const cartActive = addCart.some((item) => item.id === product.id);
+  const favActive = favorites.some((item) => item.id === product.id);
+  const handleFavorite = () => {
+    toggleFavorite(product);
+    if (favActive) {
+      toast("Removed from favorites");
+    } else {
+      toast.success("Added to favorites");
+    }
+  };
   const handladdcart = () => {
     if (cartActive) return;
     handlAddCart(product);
@@ -120,7 +129,15 @@ const DiscriptionProdect = () => {
             >
               {cartActive ? "Added to Cart" : "Add to Cart"} <TiShoppingCart />
             </button>
-            <button className="icon">
+            <button
+              className="icon"
+              onClick={handleFavorite}
+              style={
+                favActive
+                  ? { backgroundColor: "#ff4d6d", color: "#fff" }
+                  : undefined
+              }
+            >
               <CiHeart />
             </button>
             <button className="icon">

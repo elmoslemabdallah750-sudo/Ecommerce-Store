@@ -4,7 +4,9 @@
     --p-color: #7d7d7d;
     --header-color: #253237;
     --border-color: #d6d6d6d5;
-
+    --brand: #0090f0;
+    --heart: #ff4d6d;
+    --cart-active: #ffffff;
 }
 
 .produt-page {
@@ -141,11 +143,11 @@
 /* حاوية الأيقونات */
 .producted .icon-card {
   position: absolute;
-  top: 18px;
+  top: 14px;
   right: 12px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   z-index: 3;
   pointer-events: none;          /* الحاوية نفسها ما تعترضش الضغط */
 }
@@ -153,25 +155,26 @@
 /* الأيقونة الواحدة */
 .icon-card .icon {
   box-sizing: content-box;
-  width: 20px;
-  height: 20px;
-  padding: 10px;
-  color: var(--brand);
-  background: #fff;
-  border: 2px solid transparent;
+  width: 18px;
+  height: 18px;
+  padding: 9px;
+  color: var(--header-color);
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 50%;
-  box-shadow: 0 4px 12px rgba(0, 144, 240, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   cursor: pointer;
   pointer-events: auto;
 
   /* مخفية في الأول */
   opacity: 0;
-  transform: translateX(30px) scale(0.6);
-  transition: opacity 0.3s ease,
+  transform: translateX(24px) scale(0.7);
+  transition: opacity 0.25s ease,
               transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1),
-              background-color 0.2s,
-              color 0.2s,
-              border-color 0.2s;
+              background-color 0.2s ease,
+              color 0.2s ease,
+              border-color 0.2s ease,
+              box-shadow 0.2s ease;
 }
 
 /* الظهور بالتتابع عند الهوفر على الكارت */
@@ -180,22 +183,24 @@
   transform: translateX(0) scale(1);
 }
 .producted:hover .icon-card .icon:nth-child(1) { transition-delay: 0s; }
-.producted:hover .icon-card .icon:nth-child(2) { transition-delay: 0.07s; }
-.producted:hover .icon-card .icon:nth-child(3) { transition-delay: 0.14s; }
+.producted:hover .icon-card .icon:nth-child(2) { transition-delay: 0.06s; }
+.producted:hover .icon-card .icon:nth-child(3) { transition-delay: 0.12s; }
 
 /* هوفر على الأيقونة نفسها */
 .producted:hover .icon-card .icon:hover {
   transition-delay: 0s;
   background-color: var(--brand);
   color: #fff;
-  transform: scale(1.15);
-  box-shadow: 0 6px 16px rgba(0, 144, 240, 0.45);
+  border-color: var(--brand);
+  transform: scale(1.12);
+  box-shadow: 0 6px 16px rgba(0, 144, 240, 0.38);
 }
 
 /* القلب: لون مختلف */
 .producted:hover .icon-card .icon:nth-child(1):hover {
   background-color: var(--heart);
-  box-shadow: 0 6px 16px rgba(255, 77, 109, 0.45);
+  border-color: var(--heart);
+  box-shadow: 0 6px 16px rgba(255, 77, 109, 0.42);
 }
 
 /* المنتج اللي في السلة */
@@ -203,12 +208,24 @@
 .producted:hover .icon-card .icon.addcartActiv:hover {
   background-color: var(--brand);
   color: var(--cart-active);
-  border-color: var(--cart-active);
+  border-color: var(--brand);
+  box-shadow: 0 4px 12px rgba(0, 144, 240, 0.35);
   cursor: default;
 }
 
 /* لو السلة فيها المنتج، الأيقونة تفضل ظاهرة حتى من غير هوفر */
 .producted .icon-card .icon.addcartActiv {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* المنتج اللي في المفضلة */
+.icon-card .icon.favActiv,
+.producted:hover .icon-card .icon.favActiv:hover {
+  background-color: var(--heart);
+  color: #fff;
+  border-color: var(--heart);
+  box-shadow: 0 4px 12px rgba(255, 77, 109, 0.35);
   opacity: 1;
   transform: translateX(0) scale(1);
 }

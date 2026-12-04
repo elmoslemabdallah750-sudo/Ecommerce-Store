@@ -2,7 +2,7 @@
 import { IoStar } from "react-icons/io5";
 import { IoStarHalf } from "react-icons/io5";
 import './slidProdct.css'
-import { FaRegHeart } from "react-icons/fa6";
+import { FaRegHeart, FaHeart } from "react-icons/fa6";
 import { TiShoppingCart } from "react-icons/ti";
 import { RiShareForwardFill } from "react-icons/ri";
 import { Link, useNavigate } from "react-router-dom";
@@ -11,8 +11,18 @@ import { Contexted } from "../../context/context";
 import toast from "react-hot-toast";
 export default function SlidProdect({data}) {
   const navigate=useNavigate()
-  const {addCart,handlAddCart}=useContext(Contexted)
-     const cartActive = addCart.some((item) => item.id === data.id);
+  const { addCart, handlAddCart, favorites, toggleFavorite } = useContext(Contexted);
+  const cartActive = addCart.some((item) => item.id === data.id);
+  const favActive = favorites.some((item) => item.id === data.id);
+
+  const handleFavorite = () => {
+    toggleFavorite(data);
+    if (favActive) {
+      toast("Removed from favorites");
+    } else {
+      toast.success("Added to favorites");
+    }
+  };
   // const cartActive=addCart.some((item)=>item.id === data.id)
   const handlbutton=()=>{
     if (cartActive) return;
@@ -50,7 +60,11 @@ export default function SlidProdect({data}) {
         <p>${data.price} <span>${data.discountPercentage}</span></p>
         </Link>
          <div className='icon-card'>
-            < FaRegHeart className='icon'/>
+            {favActive ? (
+              <FaHeart onClick={handleFavorite} className="icon favActiv" />
+            ) : (
+              <FaRegHeart onClick={handleFavorite} className="icon" />
+            )}
             < TiShoppingCart onClick={handlbutton} className={`icon ${cartActive ? "addcartActiv" : ""}`}/>
             <RiShareForwardFill className='icon'/>
          </div>

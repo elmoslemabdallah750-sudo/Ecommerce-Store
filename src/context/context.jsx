@@ -55,6 +55,71 @@ export default function Mycontext({ children }) {
     setAddCart([]);
   };
 
+  const [favorites, setFavorites] = useState(() => {
+    try {
+      const saved = localStorage.getItem("favorites");
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    try {
+      localStorage.setItem("favorites", JSON.stringify(favorites));
+    } catch (e) {
+      console.error(e);
+    }
+  }, [favorites]);
+
+  const toggleFavorite = (item) => {
+    setFavorites((prev) => {
+      const exists = prev.some((i) => i.id === item.id);
+      return exists ? prev.filter((i) => i.id !== item.id) : [...prev, item];
+    });
+  };
+
+  const removeFromFavorites = (id) => {
+    setFavorites((prev) => prev.filter((item) => item.id !== id));
+  };
+
+  const clearFavorites = () => {
+    setFavorites([]);
+  };
+
+  const [user, setUser] = useState(() => {
+    try {
+      const saved = localStorage.getItem("user");
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+
+  useEffect(() => {
+    try {
+      if (user) {
+        localStorage.setItem("user", JSON.stringify(user));
+      } else {
+        localStorage.removeItem("user");
+      }
+    } catch (e) {
+      console.error(e);
+    }
+  }, [user]);
+
+  const loginUser = ({ name, email }) => {
+    const cleanName =
+      name && name.trim()
+        ? name.trim()
+        : email.split("@")[0].replace(/[._-]+/g, " ");
+    setUser({ name: cleanName, email: email.trim() });
+  };
+
+  const logoutUser = () => {
+    setUser(null);
+  };
+
   return (
     <Contexted.Provider
       value={{
@@ -64,6 +129,13 @@ export default function Mycontext({ children }) {
         increaseQuantity,
         decreaseQuantity,
         clearCart,
+        favorites,
+        toggleFavorite,
+        removeFromFavorites,
+        clearFavorites,
+        user,
+        loginUser,
+        logoutUser,
       }}
     >
       {children}

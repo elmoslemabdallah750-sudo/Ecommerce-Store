@@ -1,6 +1,7 @@
 import Product from "../componant/slidBroduct/Product";
 import MySlider from "../componant/Swiper";
 import HomeLoading from "../componant/loading/HomeLoading";
+import Footer from "../componant/footer/Footer";
 import { useState, useEffect } from "react";
 import FramerMotion from "../componant/FramerMotion";
 
@@ -55,6 +56,7 @@ const Home = () => {
             />
           ))
         )}
+        <Footer />
       </div>
     </FramerMotion>
   );
