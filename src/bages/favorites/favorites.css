@@ -88,3 +88,25 @@
   display: flex;
   justify-content: center;
 }
+
+@media (max-width: 768px) {
+  .favorites-page {
+    width: 92%;
+  }
+}
+
+@media (max-width: 600px) {
+  .favorites-grid {
+    gap: 12px;
+  }
+  .favorites-item {
+    width: calc(50% - 6px);
+  }
+}
+
+@media (max-width: 380px) {
+  .favorites-item {
+    width: 100%;
+    max-width: 260px;
+  }
+}

@@ -16,6 +16,7 @@
 }
 body{
   background-color: white;
+  overflow-x: hidden;
 }
 img{
   width: 100%;
@@ -50,5 +51,15 @@ a{
   border-radius: 10px;
   padding: 8px 12px;
   width: auto;
-  
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .container {
+    width: 92%;
+  }
+  .ptn {
+    font-size: 16px;
+    padding: 7px 14px;
+  }
 }

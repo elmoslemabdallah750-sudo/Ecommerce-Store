@@ -265,6 +265,13 @@
 }
 
 @media (max-width: 768px) {
+  .nav-page-container {
+    width: 92%;
+  }
+  .auth-box {
+    width: 92%;
+    padding: 24px 18px;
+  }
   .contact-layout {
     grid-template-columns: 1fr;
   }

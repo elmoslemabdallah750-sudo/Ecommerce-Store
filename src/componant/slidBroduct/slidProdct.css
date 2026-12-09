@@ -256,6 +256,62 @@
   top: 7px;
 }
 
+@media (max-width: 768px) {
+  .produt-page {
+    width: 92%;
+    margin-bottom: 50px;
+  }
+  .produt-page .TopProduct h2 {
+    font-size: 22px;
+  }
+  .produt-page .TopProduct p {
+    font-size: 13px;
+  }
+  .mySwiper .swiper-button-next,
+  .mySwiper .swiper-button-prev {
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 50%;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    --swiper-navigation-size: 14px;
+  }
+}
+
+@media (max-width: 600px) {
+  .producted {
+    padding: 9px;
+    border-radius: 10px;
+  }
+  .producted .img-product {
+    height: 140px;
+  }
+  .producted .icon-card {
+    top: 8px;
+    right: 8px;
+    gap: 6px;
+  }
+  .icon-card .icon {
+    width: 14px;
+    height: 14px;
+    padding: 7px;
+  }
+  .producted h4 {
+    font-size: 13px;
+    margin: 9px 0 4px;
+  }
+  .producted .evaluation {
+    font-size: 13px;
+  }
+  .producted p {
+    font-size: 14px;
+  }
+  .producted p span {
+    font-size: 11px;
+    padding: 1px 5px;
+  }
+}
+
 
 .my-soast{
   height: 50px;

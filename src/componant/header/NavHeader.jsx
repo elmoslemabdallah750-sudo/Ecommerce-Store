@@ -1,5 +1,5 @@
 import "./navheader.css";
-import { MdMenu, MdKeyboardArrowDown } from "react-icons/md";
+import { MdMenu, MdKeyboardArrowDown, MdClose } from "react-icons/md";
 import { useContext, useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { GoSignOut } from "react-icons/go";
@@ -20,10 +20,12 @@ const NavHeader = () => {
   const [categoryAPI, setCategoryAPI] = useState([]);
   const location = useLocation();
   const [openCategory, setOpenCategory] = useState(false);
+  const [openMobileMenu, setOpenMobileMenu] = useState(false);
   const categoryRef = useRef(null);
 
   useEffect(() => {
     setOpenCategory(false);
+    setOpenMobileMenu(false);
   }, [location]);
 
   useEffect(() => {
@@ -71,7 +73,16 @@ const NavHeader = () => {
             </div>
           </div>
 
-          <ul className="navLink">
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            aria-label="Toggle navigation menu"
+            onClick={() => setOpenMobileMenu(!openMobileMenu)}
+          >
+            {openMobileMenu ? <MdClose /> : <MdMenu />}
+          </button>
+
+          <ul className={`navLink ${openMobileMenu ? "mobile-open" : ""}`}>
             {navLink.map((item) => (
               <li
                 key={item.link}

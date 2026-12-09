@@ -59,3 +59,10 @@
   background-color: #0076c7;
   box-shadow: 0 4px 12px rgba(0, 144, 240, 0.3);
 }
+
+@media (max-width: 768px) {
+  .search-empty-state {
+    width: 92%;
+    padding: 40px 16px;
+  }
+}

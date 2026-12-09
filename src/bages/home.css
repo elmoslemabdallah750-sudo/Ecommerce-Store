@@ -4,10 +4,6 @@
 .myslider{
     height: 500px;
 }
-.container{
-    
-    
-}
 
 .swiper {
   width: 100%;
@@ -25,25 +21,67 @@
 .swiper-slide img {
   height: 100%;
   width: 100%;
+  object-fit: cover;
 }
 .discribtion{
     position: absolute;
     top: 50%;
     transform: translatey(-50%);
     left: 10%;
+    z-index: 2;
 }
 .discribtion p{
     font-style: italic;
-    font-size: 1vw;
+    font-size: clamp(12px, 1.1vw, 18px);
     color: #5c5c5c;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
 }
 .discribtion h2{
     color:#0090f0;
     font-weight: bold;
-    font-size: 2vw;
-    margin-bottom: 20px;
-    
+    font-size: clamp(18px, 2.2vw, 34px);
+    margin-bottom: 16px;
+}
+
+@media (max-width: 992px) {
+  .myslider {
+    height: 360px;
+  }
+}
+
+@media (max-width: 600px) {
+  .myslider {
+    height: 220px;
+  }
+  .myslider .swiper-slide::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0.35) 60%, transparent 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .discribtion {
+    left: 6%;
+    max-width: 65%;
+  }
+  .discribtion p {
+    font-size: 12px;
+    margin-bottom: 6px;
+  }
+  .discribtion h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+  .discribtion .ptn {
+    font-size: 13px;
+    padding: 6px 14px;
+    border-radius: 20px;
+  }
+  .myslider .swiper-button-next,
+  .myslider .swiper-button-prev {
+    --swiper-navigation-size: 18px;
+  }
 }
 
 

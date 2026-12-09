@@ -303,6 +303,10 @@
 
 /* Responsive */
 @media (max-width: 900px) {
+  .cart-page {
+    width: 92%;
+  }
+
   .cart-content {
     flex-direction: column;
   }
@@ -316,5 +320,27 @@
     position: static;
     width: 100%;
     box-sizing: border-box;
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-header h2 {
+    font-size: 22px;
+  }
+  .cart-item {
+    padding: 12px;
+    gap: 12px;
+  }
+  .cart-item-img {
+    width: 70px;
+    height: 70px;
+  }
+  .cart-item-info {
+    flex: 1 1 calc(100% - 86px);
+  }
+  .cart-item-total {
+    min-width: auto;
+    font-size: 16px;
+    margin-left: auto;
   }
 }

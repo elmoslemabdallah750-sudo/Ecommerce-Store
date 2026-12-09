@@ -19,3 +19,19 @@
   font-size: 18px;
   padding: 40px 0;
 }
+
+@media (max-width: 600px) {
+  .category-products-grid {
+    gap: 12px;
+  }
+  .category-product-item {
+    width: calc(50% - 6px);
+  }
+}
+
+@media (max-width: 380px) {
+  .category-product-item {
+    width: 100%;
+    max-width: 260px;
+  }
+}

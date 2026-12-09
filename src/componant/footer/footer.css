@@ -144,7 +144,11 @@
 
 @media (max-width: 992px) {
   .footer-container {
+    width: 92%;
     grid-template-columns: repeat(2, 1fr);
+  }
+  .footer-bottom-inner {
+    width: 92%;
   }
 }
 
